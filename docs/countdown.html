@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Cuenta regresiva al 26 de diciembre!</title>
+<style>
+:root{--bg1:#0e2a2a;--bg2:#143d3a;--bg3:#1d4a3f;--fg:#f6efe0;--muted:#b9c9bd;--card:rgba(246,239,224,.07);--line:rgba(246,239,224,.16);--gold:#f2cf8b}
+@media (prefers-color-scheme:light){:root{--bg1:#e9f0ea;--bg2:#f4efe3;--bg3:#f8e9d2;--fg:#20372f;--muted:#587265;--card:rgba(255,255,255,.7);--line:rgba(32,55,47,.14);--gold:#b4781e}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(170deg,var(--bg1),var(--bg2) 55%,var(--bg3));color:var(--fg);font-family:Georgia,"Times New Roman",serif;padding:24px;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-4vh;border-radius:50%;background:#fff;opacity:.7;animation:drift linear infinite}
+@keyframes drift{to{transform:translate(var(--dx),108vh)}}
+.glow{position:fixed;left:50%;top:-20vh;width:90vmin;height:90vmin;transform:translateX(-50%);background:radial-gradient(circle,rgba(242,207,139,.22),transparent 65%);pointer-events:none}
+main{position:relative;text-align:center;width:100%;max-width:880px}
+h1{font-weight:400;font-size:clamp(1.8rem,6vw,3.2rem);margin:0 0 8px;letter-spacing:.02em}
+.sub{margin:0 0 34px;font-size:clamp(.95rem,2.8vw,1.2rem);color:var(--muted);font-style:italic}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2.2vw,20px)}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,4vw,36px) 4px;backdrop-filter:blur(6px)}
+.num{display:block;font-size:clamp(2rem,9.5vw,5rem);font-weight:400;line-height:1;font-variant-numeric:tabular-nums;color:var(--gold)}
+.lbl{display:block;margin-top:12px;font-size:clamp(.62rem,2.1vw,.9rem);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-family:system-ui,sans-serif}
+.when{margin-top:32px;color:var(--muted);font-size:.98rem}
+.flags{margin-top:18px;display:flex;justify-content:center;gap:14px;opacity:.5}
+.flags svg{width:34px;height:23px;border-radius:4px;box-shadow:0 0 0 1px var(--line);display:block}
+.done{font-size:clamp(1.8rem,7vw,3.6rem);color:var(--gold);font-style:italic}
+</style>
+<div class="glow" aria-hidden="true"></div>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main>
+  <h1>✈️ ¡Ya casi es hora! 🎄</h1>
+  <p class="sub">Cuenta regresiva al 26 de diciembre</p>
+  <div id="timer" class="row" role="timer" aria-live="off">
+    <div class="cell"><span class="num" id="d">--</span><span class="lbl">Días</span></div>
+    <div class="cell"><span class="num" id="h">--</span><span class="lbl">Horas</span></div>
+    <div class="cell"><span class="num" id="m">--</span><span class="lbl">Minutos</span></div>
+    <div class="cell"><span class="num" id="s">--</span><span class="lbl">Segundos</span></div>
+  </div>
+  <p class="when">26 de diciembre de 2026, 1:05 a. m. (hora de Quito) ✨</p>
+  <div class="flags" aria-hidden="true">
+    <!-- Ecuador -->
+    <svg viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg">
+      <rect width="30" height="10" fill="#f7d117"/>
+      <rect y="10" width="30" height="5" fill="#1c4aa0"/>
+      <rect y="15" width="30" height="5" fill="#d62828"/>
+      <ellipse cx="15" cy="10" rx="2.6" ry="3.4" fill="#5b8bd0" stroke="#7a5a2b" stroke-width=".7"/>
+      <circle cx="15" cy="9" r="1.1" fill="#f7d117"/>
+    </svg>
+    <!-- Hong Kong -->
+    <svg viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg">
+      <rect width="30" height="20" fill="#de2910"/>
+      <g transform="translate(15 10)" fill="#fff">
+        <g id="p"><path d="M0 0C-1.6-2-1.8-4.6 0-6.2 1.8-4.6 1.6-2 0 0Z"/></g>
+        <use href="#p" transform="rotate(72)"/>
+        <use href="#p" transform="rotate(144)"/>
+        <use href="#p" transform="rotate(216)"/>
+        <use href="#p" transform="rotate(288)"/>
+      </g>
+    </svg>
+  </div>
+</main>
+<script>
+// 1:05 a. m. hora de Quito (UTC-5) del 26 de diciembre de 2026
+const target = new Date("2026-12-26T01:05:00-05:00").getTime();
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+
+// Nieve suave y lenta
+const box = $("snow");
+for (let i = 0; i < 40; i++){
+  const f = document.createElement("i");
+  const size = 2 + Math.random() * 4;
+  f.style.width = f.style.height = size + "px";
+  f.style.left = Math.random() * 100 + "vw";
+  f.style.opacity = (0.3 + Math.random() * 0.5).toFixed(2);
+  f.style.setProperty("--dx", (Math.random() * 12 - 6) + "vw");
+  f.style.animationDuration = (14 + Math.random() * 16) + "s";
+  f.style.animationDelay = (-Math.random() * 30) + "s";
+  box.appendChild(f);
+}
+
+function tick(){
+  const ms = target - Date.now();
+  if (ms <= 0){
+    $("timer").innerHTML = '<div class="done" style="grid-column:1/-1">🎉 ¡Es hora! 🎉</div>';
+    clearInterval(iv);
+    return;
+  }
+  const total = Math.floor(ms / 1000);
+  $("d").textContent = Math.floor(total / 86400);
+  $("h").textContent = pad(Math.floor((total % 86400) / 3600));
+  $("m").textContent = pad(Math.floor((total % 3600) / 60));
+  $("s").textContent = pad(total % 60);
+}
+const iv = setInterval(tick, 250);
+tick();
+</script>
+</body>
+</html>
